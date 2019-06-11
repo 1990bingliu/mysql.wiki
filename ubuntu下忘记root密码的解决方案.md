@@ -49,4 +49,6 @@ authentication_string这列就是密码（注：以前的版本这个字段是pa
 * 7. 重启mysql
 ```
 $ service mysql restart
+
+//或则exit mysql前，执行flush privileges，则可不用重启;
 ```
