@@ -28,7 +28,7 @@ mysqldump -uroot -p${mysqlRootPwd} ${dbName} > ${bakFolder}/${dbName}_i_bak_${tm
 mysqldump: Got error: 1449: The user specified as a definer ('myaccount'@'%') does not exist when using LOCK TABLES
 ```
 
-原因：
+* 原因：
 
 主要原因是当时创建 view 视图时 或者trigger使用的user 已经被删除了 这个问题最常见的是数据库迁移之后
 
@@ -41,5 +41,6 @@ mysqldump: Got error: 1449: The user specified as a definer ('myaccount'@'%') do
 注意：'myaccount'@'%' 与 'myaccount'@'localhost' 不是算同一个帐号
 ```
 
-* 操作如下
-step.1 root权限进入 phpmyadmin，找到帐号管理 > 找到 `myaccount` 帐号 > 点击`修改权限` >进入登录信息 > `Host Name` 选择任意主机 > 保存
+* 操作如下:
+
+root权限进入 phpmyadmin，找到帐号管理 > 找到 `myaccount` 帐号 > 点击`修改权限` >进入登录信息 > `Host Name` 选择任意主机 > 保存
