@@ -21,3 +21,8 @@ mysqldump -uroot -p${mysqlRootPwd} ${dbName} > ${bakFolder}/${dbName}_i_bak_${tm
 ```
 
 就是那个'-'符号出了大问题，脚本的指令，是从网上复制过来修改的，`-`这个符号的编码格式不对，导致帐号密码一直提示不对
+
+### 执行mysqldump 时报1449错
+```
+mysqldump: Got error: 1449: The user specified as a definer ('kungfu'@'%') does not exist when using LOCK TABLES
+```
