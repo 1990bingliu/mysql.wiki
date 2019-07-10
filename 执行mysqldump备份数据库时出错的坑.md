@@ -44,3 +44,16 @@ mysqldump: Got error: 1449: The user specified as a definer ('myaccount'@'%') do
 * 操作如下:
 
 root权限进入 phpmyadmin，找到帐号管理 > 找到 `myaccount` 帐号 > 点击`修改权限` >进入登录信息 > `Host Name` 选择任意主机 > 保存
+
+* 关于上面的问题用脚本自动化导入时的报错
+上面问题，我的是在一个自己写的脚本中执行导入导出的，出现该问题的让人不解的是：我的脚本是用户都是首次临时创建的，一创建后马上就导入数据库，为什么会出现导入后，不能导出自动备份呢？因为是：
+
+```
+# 创建用户时用的以下面的指令
+create user if not exists '${newMysqlUser}'@'localhost' identified by '${newMysqlUserPwd}';
+# 给权限时，用的下面的指令
+create schema ${dbName} default character set utf8 collate utf8_general_ci;
+grant all on ${dbName}.* to '${newMysqlUser}'@'%';
+```
+
+根据前面说的 @'localhost' 与 @'%' 肯定不是同个权限
