@@ -5,3 +5,5 @@
 `$ mysql > set global max_connections=1000;`      设置当前最大连接，mysql重启后失效
 
 
+### 如何修改配置文件，配置文档在哪里
+`/etc/mysql/mysql.conf.d`
