@@ -8,6 +8,7 @@
 ### 如何修改配置文件，配置文档在哪里
 `/etc/mysql/mysql.conf.d`
 
+```
 [mysqld]
 
 interactive_timeout =60 // 交互连接（mysql-client）的过期时间。
