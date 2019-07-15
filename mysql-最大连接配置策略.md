@@ -4,6 +4,14 @@
 
 `$ mysql > set global max_connections=1000;`      设置当前最大连接，mysql重启后失效
 
+### 如何查看响应的最大连接数呢
+`$ mysql > show global 'Max_used_connections'`  查看响应的最大连接数，即实际生产环境下的历史最大连接数
+
+### 设置的最大连接数是否合理呢
+Max_used_connections / max_connections * 100% ≈ 85%
+
+最大连接数占上限连接数的85%左右，如果发现比例在10%以下，MySQL服务器连接数上限设置的过高了，则应把max_connections调低。
+
 
 ### 如何修改配置文件，配置文档在哪里
 `/etc/mysql/mysql.conf.d`
