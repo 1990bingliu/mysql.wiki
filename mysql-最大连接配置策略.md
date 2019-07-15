@@ -1,3 +1,7 @@
+## 问题描述
+
+问题.1 报错 `MySQL: ERROR 1040: Too many connections`
+
 ### 如何查看当前mysql设置的最大连接数
 
 `$ mysql > show variables like 'max_connections'` 查看当前最大连接
