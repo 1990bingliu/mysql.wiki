@@ -1,4 +1,4 @@
-## 问题描述
+## 最大连接数
 
 `Can not connect to MySQL server. Too many connections -mysql 1040错误`
 
@@ -15,6 +15,28 @@
 Max_used_connections / max_connections * 100% ≈ 85%
 
 最大连接数占上限连接数的85%左右，如果发现比例在10%以下，MySQL服务器连接数上限设置的过高了，则应把max_connections调低。
+
+
+## 最大并发数
+### 如何查看当前最大并发数
+`$ mysql> show status like 'threads%';`
+```
+Variable_name         Value
+Threads_cached        26   ## mysql管理的线程池中还有多少可以被复用的资源
+Threads_connected     6    ## 打开的连接数
+Threads_created       89   ## 表示创建过的线程数，如果发现Threads_created值过大的话，表明MySQL服务器一直在创建线程，
+                           ## _这也是比较耗资源，可以适当增加配置文件中thread_cache_size值，查询服务器
+Threads_running       1    ## 激活的连接数，这个数值一般远低于connected数值，准确的来说，Threads_running是代表当前并发数
+
+
+show variables like 'thread_cache_size'; 
+Variable_name         Value
+thread_cache_size     32   ## mysql管理的线程池设数，ubuntu下默认值为8
+```
+
+thread_cache_size = Threads_cached + Threads_connected
+
+### 如何查看线程池的数呢
 
 
 ### 如何修改配置文件，配置文档在哪里
