@@ -6,3 +6,4 @@
 
 `$ show variables;`与`$ show variables like '%connections%'`
 
+`$ show globle `Max_used_connections``
