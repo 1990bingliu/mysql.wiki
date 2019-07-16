@@ -38,25 +38,45 @@ Variable_name         Value
 thread_cache_size     32   ## mysql管理的线程池设数，ubuntu下默认值为8
 ```
 
+
 thread_cache_size = Threads_cached + Threads_connected
 
 ### 三、如何查看最大文件打开数
 
+`mysql> show variables like '%open_files_limit%';` 查看当前设置的最大文件打开数
+```
++------------------+-------+
+| Variable_name    | Value |
++------------------+-------+
+| open_files_limit | 65535 |
++------------------+-------+
+```
+
+查看当前打开的文件描述(FD)符数
+```
+mysql> show status like 'open_files';
++---------------+-------+
+| Variable_name | Value |
++---------------+-------+
+| Open_files    | 24    |
++---------------+-------+
+```
+
+
+
 ### 四、如何查看最大表的打开数
 通过`$ status;`可以查看到当前的`open tables`,该值不是独立表的打开数，有可能多个线程打开同一个表
 
-`show status like 'open_tables';` 查看当前打开的表数量
+`mysql> show status like 'open_tables';` 查看当前打开的表数量
 ```
-mysql> show status like 'open_tables';
 +---------------+-------+
 | Variable_name | Value |
 +---------------+-------+
 | Open_tables   | 256   |
 +---------------+-------+
 ```
-`show variables like 'table_open_cache';` 查看可同时打开的缓存表最大值，表所有mysql线程一共能同时打开256个表。
+`mysql> show variables like 'table_open_cache';` 查看可同时打开的缓存表最大值，表所有mysql线程一共能同时打开256个表。
 ```
-mysql> show variables like 'table_open_cache'; 
 +------------------+-------+
 | Variable_name    | Value |
 +------------------+-------+
@@ -65,9 +85,8 @@ mysql> show variables like 'table_open_cache';
 ```
 **如何设置 table_open_cache的值呢：max_connections*你的表数目 = table_open_cache <=open_files_limit**
 
-`show global status like 'opened_tables';` 查看，这个值一般比较大
+`mysql> show global status like 'opened_tables';`  查看，这个值一般比较大
 ```
-mysql> show global status like 'opened_tables';
 +---------------+-------+
 | Variable_name | Value |
 +---------------+-------+
@@ -77,9 +96,8 @@ mysql> show global status like 'opened_tables';
 其中open_tables表示当前打开的table总和，即所有connection打开的table总数。
 opened_tables表示打开过的表的数量总和，只有show global status才能看到它的值。这是个计数器，Opened_tables/Uptime的值过大说明table_open_cache过小，导致一些table对象（即下文说的table对象）经常会刷出server层，需要的时候再创建，最终导致此计数过大。
 
-查看单个客户端连接能打开的临时表的数目
+`mysql> show variables like 'max_tmp_tables';` 查看单个客户端连接能打开的临时表的数目
 ```
-mysql> show variables like 'max_tmp_tables';
 +----------------+-------+
 | Variable_name  | Value |
 +----------------+-------+
@@ -87,8 +105,8 @@ mysql> show variables like 'max_tmp_tables';
 +----------------+-------+
 ```
 
-
 ### 如何修改配置文件，配置文档在哪里
+
 
 
 
