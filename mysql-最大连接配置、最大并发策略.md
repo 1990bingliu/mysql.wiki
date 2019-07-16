@@ -77,7 +77,15 @@ mysql> show global status like 'opened_tables';
 其中open_tables表示当前打开的table总和，即所有connection打开的table总数。
 opened_tables表示打开过的表的数量总和，只有show global status才能看到它的值。这是个计数器，Opened_tables/Uptime的值过大说明table_open_cache过小，导致一些table对象（即下文说的table对象）经常会刷出server层，需要的时候再创建，最终导致此计数过大。
 
-
+查看单个客户端连接能打开的临时表的数目
+```
+mysql> show variables like 'max_tmp_tables';
++----------------+-------+
+| Variable_name  | Value |
++----------------+-------+
+| max_tmp_tables | 32    |
++----------------+-------+
+```
 
 
 ### 如何修改配置文件，配置文档在哪里
