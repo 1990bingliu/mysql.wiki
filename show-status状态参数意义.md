@@ -1,4 +1,5 @@
 命令： show status;
+
 命令：show status like '%下面变量%'; 
 ```
 Aborted_clients                由于客户没有正确关闭连接已经死掉，已经放弃的连接数量。 
