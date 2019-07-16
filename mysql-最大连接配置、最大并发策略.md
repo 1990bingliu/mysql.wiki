@@ -139,3 +139,14 @@ max_connections = 100 //最大连接数，可以认为是连接池的大小
 ```
 
 ## 总结
+`max_connections`,`max_used_connections`
+`max_used_connections`用来衡量 `max_connections` 是否设置合理，max_used_connections、max_connections*100%<85%
+
+
+`Threads_cached`,`Threads_connected`,`Threads_created`,`Threads_running`,`thread_cache_size`
+`Threads_created`用来衡量`thread_cache_size`设置得是否合理，当`Threads_created`远远大于`thread_cache_size`，则表`thread_cache_size`经常不够用，经常在临时创建新的线程
+
+`open_files_limit`,`Open_files`,`Opened_files`
+
+`Open_tables`,`Opened_tables`,`table_open_cache`,`max_tmp_tables`
+`Opened_tables`用来衡量`table_open_cache`设置得是否合理，当`Opened_tables`过大，则表`table_open_cache`不够用
