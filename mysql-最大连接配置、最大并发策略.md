@@ -1,3 +1,7 @@
+# mysql到支持的最大并发量
+网上很多说mysql最大支持500~1000的并发量。
+
+
 ## 一、最大连接数
 
 `Can not connect to MySQL server. Too many connections -mysql 1040错误`
