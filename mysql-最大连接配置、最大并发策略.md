@@ -20,6 +20,16 @@ Max_used_connections / max_connections * 100% ≈ 85%
 
 最大连接数占上限连接数的85%左右，如果发现比例在10%以下，MySQL服务器连接数上限设置的过高了，则应把max_connections调低。
 
+### 如何修改配置文件，配置文档在哪里
+`/etc/mysql/mysql.conf.d`
+```
+[mysqld]
+
+interactive_timeout =60 // 交互连接（mysql-client）的过期时间。
+wait_timeout =30 // 长连接的过期时间时间。 这个一定要改啊！默认是8个小时。 如果请求量大点，很快连接数就占满了。
+max_connections = 100 //最大连接数，可以认为是连接池的大小
+```
+
 
 ## 二、最大并发数
 ### 如何查看当前最大并发数
@@ -124,19 +134,6 @@ opened_tables表示打开过的表的数量总和，只有show global status才�
 +----------------+-------+
 ```
 
-### 如何修改配置文件，配置文档在哪里
-
-
-
-
-`/etc/mysql/mysql.conf.d`
-```
-[mysqld]
-
-interactive_timeout =60 // 交互连接（mysql-client）的过期时间。
-wait_timeout =30 // 长连接的过期时间时间。 这个一定要改啊！默认是8个小时。 如果请求量大点，很快连接数就占满了。
-max_connections = 100 //最大连接数，可以认为是连接池的大小
-```
 
 ## 总结
 `max_connections`,`max_used_connections`
