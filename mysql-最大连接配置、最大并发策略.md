@@ -43,14 +43,47 @@ thread_cache_size = Threads_cached + Threads_connected
 ### 三、如何查看最大文件打开数
 
 ### 四、如何查看最大表的打开数
-通过`$ status;`可以查看到当前的`open tables`
+通过`$ status;`可以查看到当前的`open tables`,该值不是独立表的打开数，有可能多个线程打开同一个表
 
-### 如何修改配置文件，配置文档在哪里
-`/etc/mysql/mysql.conf.d`
+`show status like 'open_tables';` 查看当前打开的表数量
+```
+mysql> show status like 'open_tables';
++---------------+-------+
+| Variable_name | Value |
++---------------+-------+
+| Open_tables   | 256   |
++---------------+-------+
+```
+`show variables like 'table_open_cache';` 查看可同时打开的缓存表最大值，表所有mysql线程一共能同时打开256个表。
+```
+mysql> show variables like 'table_open_cache'; 
++------------------+-------+
+| Variable_name    | Value |
++------------------+-------+
+| table_open_cache | 256   |
++------------------+-------+
+```
+
+`show global status like 'opened_tables';` 查看，这个值一般比较大
+```
+mysql> show global status like 'opened_tables';
++---------------+-------+
+| Variable_name | Value |
++---------------+-------+
+| Opened_tables | 10459 |
++---------------+-------+
 ```
 
 
 
+
+
+### 如何修改配置文件，配置文档在哪里
+
+
+
+`/etc/mysql/mysql.conf.d`
+```
 [mysqld]
 
 interactive_timeout =60 // 交互连接（mysql-client）的过期时间。
