@@ -63,7 +63,7 @@ mysql> show variables like 'table_open_cache';
 | table_open_cache | 256   |
 +------------------+-------+
 ```
-如何设置 table_open_cache的值呢：max_connections*你的表数目 = table_open_cache <=open_files_limit
+**如何设置 table_open_cache的值呢：max_connections*你的表数目 = table_open_cache <=open_files_limit**
 
 `show global status like 'opened_tables';` 查看，这个值一般比较大
 ```
