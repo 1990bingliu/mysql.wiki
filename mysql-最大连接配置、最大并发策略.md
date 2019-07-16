@@ -50,6 +50,13 @@ thread_cache_size = Threads_cached + Threads_connected
 +------------------+-------+
 | open_files_limit | 65535 |
 +------------------+-------+
+
+mysql> show variables like 'innodb_open_files';
++-------------------+-------+
+| Variable_name     | Value |
++-------------------+-------+
+| innodb_open_files | 300   |
++-------------------+-------+
 ```
 
 查看当前打开的文件描述(FD)符数
@@ -62,6 +69,18 @@ mysql> show status like 'open_files';
 +---------------+-------+
 ```
 
+`mysql> show status like 'opened_files';` 查看历史文件打开数
+```
++---------------+-------+
+| Variable_name | Value |
++---------------+-------+
+| Opened_files  | 51412 |
++---------------+-------+
+```
+
+这3个参数的关系可以总结如下,为保证性能，你应当设置为如下值：
+max_connections*你的表数目 = table_open_cache <=open_files_limit< ulimit -n
+innodb_open_files<ulimit -n
 
 
 ### 四、如何查看最大表的打开数
