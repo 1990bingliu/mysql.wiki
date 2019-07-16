@@ -40,11 +40,17 @@ thread_cache_size     32   ## mysql管理的线程池设数，ubuntu下默认值
 
 thread_cache_size = Threads_cached + Threads_connected
 
+### 三、如何查看最大文件打开数
 
+### 四、如何查看最大表的打开数
+通过`$ status;`可以查看到当前的`open tables`
 
 ### 如何修改配置文件，配置文档在哪里
 `/etc/mysql/mysql.conf.d`
 ```
+
+
+
 [mysqld]
 
 interactive_timeout =60 // 交互连接（mysql-client）的过期时间。
