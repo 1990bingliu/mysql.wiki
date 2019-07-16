@@ -136,14 +136,14 @@ opened_tables表示打开过的表的数量总和，只有show global status才�
 
 
 ## 总结
-`max_connections`,`max_used_connections`
+### 最大连接`max_connections`,`max_used_connections`
 `max_used_connections`用来衡量 `max_connections` 是否设置合理，max_used_connections、max_connections*100%<85%
 
 
-`Threads_cached`,`Threads_connected`,`Threads_created`,`Threads_running`,`thread_cache_size`
+### 最大线程并发 `Threads_cached`,`Threads_connected`,`Threads_created`,`Threads_running`,`thread_cache_size`
 `Threads_created`用来衡量`thread_cache_size`设置得是否合理，当`Threads_created`远远大于`thread_cache_size`，则表`thread_cache_size`经常不够用，经常在临时创建新的线程
 
-`open_files_limit`,`Open_files`,`Opened_files`
+### 最大文件打开数 `open_files_limit`,`Open_files`,`Opened_files`
 
-`Open_tables`,`Opened_tables`,`table_open_cache`,`max_tmp_tables`
+### 最大表打开数 `Open_tables`,`Opened_tables`,`table_open_cache`,`max_tmp_tables`
 `Opened_tables`用来衡量`table_open_cache`设置得是否合理，当`Opened_tables`过大，则表`table_open_cache`不够用
