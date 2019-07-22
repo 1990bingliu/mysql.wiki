@@ -94,7 +94,7 @@ innodb_open_files<ulimit -n
 
 
 ### 四、如何查看最大表的打开数
-通过`$ status;`可以查看到当前的`open tables`,该值不是独立表的打开数，有可能多个线程打开同一个表
+通过`$ status;`可以查看到当前的`open tables`,该值不是独立表的打开数，有可能多个线程打开同一个表，注意，打一个表需要两个文件描述符。
 
 `mysql> show status like 'open_tables';` 查看当前打开的表数量
 ```
