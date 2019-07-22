@@ -19,6 +19,14 @@ Mysql服务器之间的主从同步是基于二进制日志机制，主服务器
 $ mysqldump -uroot -pmysql --all-databases --lock-all-tables > ~/master_db.sql
 ```
 
+```
+mysqldump 参数含义如下：
+--all-databases ：导出所有数据库
+--lock-all-tables ：执行操作时锁住所有表，防止操作时有数据修改
+~/master_db.sql :导出的备份数据（sql 文件）位置，可自己指定
+```
+
+
 ### step.2 配置master的my.cnf
 
 `$sudo gedit /etc/mysql/conf.d/mysql.cnf`
@@ -45,3 +53,4 @@ mysql> flush privileges;
 ```
 
 ### step.4 
+
