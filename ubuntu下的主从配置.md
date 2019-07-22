@@ -52,5 +52,22 @@ mysql> flush privileges;
 
 ```
 
-### step.4 
+### step.4 重启mysql服务器
+`$ sudo stemsysctl restart mysql.server`
 
+查看master的状态
+```
+mysql -uroot -p
+
+mysql> show master status;
++------------------+----------+-----------------+------------------+-------------------+
+| File             | Position | Binlog_Do_DB    | Binlog_Ignore_DB | Executed_Gtid_Set |
++------------------+----------+-----------------+------------------+-------------------+
+| mysql-bin.000002 |      154 | mytest1,mytest2 | mysql,sys        |                   |
++------------------+----------+-----------------+------------------+-------------------+
+
+```
+
+注意：File为使用的日志文件名字，Position为使用的文件位置，`mysql-bin.000002` 与 `154` 需要记录下来，从服务器上需要用上
+
+### 
