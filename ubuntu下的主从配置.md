@@ -13,7 +13,28 @@ Mysql服务器之间的主从同步是基于二进制日志机制，主服务器
 服务器还需要通过CHANGEMASTERTO语句来配置它要连接的主服务器的ip地址，日志文件名称和该日志里面的位置（这些信息存储在主服务器的数据库里）
 
 
+## 主从配置步骤
+### step.1 备份数据库
+```
+$ mysqldump -uroot -pmysql --all-databases --lock-all-tables > ~/master_db.sql
+```
 
+### step.2 配置master的my.cnf
+
+`$sudo gedit /etc/mysql/conf.d/mysql.cnf`
+
+`mysql.cnf`配置如下：
+```
+[mysqld]
+
+log-bin = mysql-bin      #日志文件名
+binlog-do-db = mytest1   #需要同步的数据库1
+binlog-do-db = mytest2   #需要同步的数据库2
+binlog-ignore_db = mysql #不需要同步
+binlog-ignore_db = sys   #不需要同步
+server-id = 2            
+
+```
 ### step.3 创建从机的同步复制帐户
 
 ```
