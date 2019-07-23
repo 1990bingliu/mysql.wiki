@@ -75,7 +75,7 @@ mysql> show master status;
 ### step.5 配置从服务器`mysqld.cnf`
 
 ```
-relay-log = slave-relay-bin                    #
+relay-log = slave-relay-bin              #从主库中读取的msyql-bin到这里，slave靠执行这里的数据实现复制
 relay-log-index = slave-relay-bin.index
 #===============================
 #master-host = 10.0.2.8
@@ -86,7 +86,7 @@ relay-log-index = slave-relay-bin.index
 replicate-do-db = mytest1
 replicate-ignore-db = mysql
 ```
-
+relay-log ：由IO thread线程从主库读取的二进制日志事件组成，该日志被Slave上的SQL thread线程执行，从而实现数据的复制。
 
 
 
