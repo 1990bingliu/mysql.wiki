@@ -75,7 +75,7 @@ mysql> show master status;
 ### step.5 配置从服务器`mysqld.cnf`
 
 ```
-relay-log = slave-relay-bin              #从主库中读取的msyql-bin到这里，slave靠执行这里的数据实现复制
+relay-log = slave-relay-bin              #从主库中读取的log-bin到这里，slave靠执行这里的数据实现复制
 relay-log-index = slave-relay-bin.index
 #===============================
 #master-host = 10.0.2.8
@@ -86,7 +86,26 @@ relay-log-index = slave-relay-bin.index
 replicate-do-db = mytest1
 replicate-ignore-db = mysql
 ```
-relay-log ：由IO thread线程从主库读取的二进制日志事件组成，该日志被Slave上的SQL thread线程执行，从而实现数据的复制。
+**relay-log ：由IO thread线程从主库读取的二进制日志事件组成，该日志被Slave上的SQL thread线程执行，从而实现数据的复制。**
+
+### step.6 启动同步复制
+```
+stop start;
+change master to master_host='10.0.2.8',master_user='repl',master_password='123',master_log_file='mysql-bin.000002',master_log_pos=154;
+start slave;
+```
+
+### step.7 查看从服务器启动情况
+```
+mysql> show processlist;
++----+-------------+-----------+------+---------+------+--------------------------------------------------------+------------------+
+| Id | User        | Host      | db   | Command | Time | State                                                  | Info             |
++----+-------------+-----------+------+---------+------+--------------------------------------------------------+------------------+
+|  3 | root        | localhost | NULL | Query   |    0 | starting                                               | show processlist |
+|  5 | system user |           | NULL | Connect | 3135 | Slave has read all relay log; waiting for more updates | NULL             |
++----+-------------+-----------+------+---------+------+--------------------------------------------------------+------------------+
+```
+使用`show slave status \G` 查看slave配置及状态详细信息 (`\G` 这个很有用，用来按一个字端一行来显示)
 
 
 
