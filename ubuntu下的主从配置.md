@@ -29,7 +29,7 @@ mysqldump 参数含义如下：
 
 ### step.2 配置master的my.cnf
 
-`$sudo gedit /etc/mysql/conf.d/mysql.cnf`
+`$sudo gedit /etc/mysql/mysql.conf.d/mysqld.cnf`
 
 `mysql.cnf`配置如下：
 ```
@@ -72,7 +72,23 @@ mysql> show master status;
 
 注意：File为使用的日志文件名字，Position为使用的文件位置，`mysql-bin.000002` 与 `154` 需要记录下来，从服务器上需要用上
 
-### 
+### step.5 配置从服务器`mysqld.cnf`
+
+```
+relay-log = slave-relay-bin                    #
+relay-log-index = slave-relay-bin.index
+#===============================
+#master-host = 10.0.2.8
+#master-user = repl
+#master-password = 123
+#master-port = 3306
+#===============================
+replicate-do-db = mytest1
+replicate-ignore-db = mysql
+```
+
+
+
 
 ## 配置过程中的坑
 1. 配置文件地址
