@@ -73,3 +73,13 @@ mysql> show master status;
 注意：File为使用的日志文件名字，Position为使用的文件位置，`mysql-bin.000002` 与 `154` 需要记录下来，从服务器上需要用上
 
 ### 
+
+## 配置过程中的坑
+1. 配置文件地址
+
+一开始以为是 `/etc/mysql/conf.d/mysql.cnf` 发现里面只有 `[mysql]` 这一项，于是在后面加配置。后来发现，mysql无法远程登录，于是想到 `bind address` 这一项需要注释掉，想想这个配置文件是空，去哪里注释呢，这不科学啊。开始觉得应该还有一个默认的配置文件，即`/etc/mysql/mysql.conf.d/mysqld.cnf` ，打开一看 配置信息都在这。
+
+2. 配置从服务器后，无法正常同步
+
+
+
