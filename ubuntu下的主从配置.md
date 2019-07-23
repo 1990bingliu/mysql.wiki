@@ -173,6 +173,7 @@ Master_SSL_Verify_Server_Cert: No
 如status的以下几个状态是这样则表同步成功
 
 * Slave_IO_State: Waiting for master to send event
+* Slave_SQL_Running_State: Slave has read all relay log; waiting for more updates
 * Slave_IO_Running: Yes
 * Slave_SQL_Running: Yes
 
@@ -185,5 +186,8 @@ Master_SSL_Verify_Server_Cert: No
 
 2. 配置从服务器后，无法正常同步
 
+  1） `Slave_IO_Running：No` ：表 获取到主机的log-bin线程有问题，可能是网络问题、可能是与该线程相关的文件读取问题
+
+  2） `Slave_SQL_Running:No` ：表 SQL执行线程有问题
 
 
