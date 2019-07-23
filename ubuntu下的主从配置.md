@@ -188,6 +188,6 @@ Master_SSL_Verify_Server_Cert: No
 
   1） `Slave_IO_Running：No` ：表 获取到主机的log-bin线程有问题，可能是网络问题、可能是与该线程相关的文件读取问题
 
-  2） `Slave_SQL_Running:No` ：表 SQL执行线程有问题
+  2） `Slave_SQL_Running:No` ：表 SQL执行线程有问题,需要解决SQL执行冲突
 
 
