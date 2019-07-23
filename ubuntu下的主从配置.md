@@ -102,24 +102,26 @@ mysql> show processlist;
 | Id | User        | Host      | db   | Command | Time | State                                                  | Info             |
 +----+-------------+-----------+------+---------+------+--------------------------------------------------------+------------------+
 |  3 | root        | localhost | NULL | Query   |    0 | starting                                               | show processlist |
-|  5 | system user |           | NULL | Connect | 3135 | Slave has read all relay log; waiting for more updates | NULL             |
+| 54 | system user |           | NULL | Connect |   11 | Waiting for master to send event                       | NULL             |
+| 55 | system user |           | NULL | Connect |  195 | Slave has read all relay log; waiting for more updates | NULL             |
 +----+-------------+-----------+------+---------+------+--------------------------------------------------------+------------------+
+
 ```
 使用`show slave status \G` 查看slave配置及状态详细信息 (`\G` 这个很有用，用来按一个字端一行来显示)
 ```
 mysql> show slave status\G
 *************************** 1. row ***************************
-               Slave_IO_State: 
+               Slave_IO_State: Waiting for master to send event
                   Master_Host: 10.0.2.8
                   Master_User: repl
                   Master_Port: 3306
                 Connect_Retry: 60
-              Master_Log_File: master-bin.000005
-          Read_Master_Log_Pos: 154
-               Relay_Log_File: slave-relay-bin.000001
-                Relay_Log_Pos: 4
-        Relay_Master_Log_File: master-bin.000005
-             Slave_IO_Running: No
+              Master_Log_File: my-bin.000001
+          Read_Master_Log_Pos: 369
+               Relay_Log_File: slave-relay-bin.000002
+                Relay_Log_Pos: 532
+        Relay_Master_Log_File: my-bin.000001
+             Slave_IO_Running: Yes
             Slave_SQL_Running: Yes
               Replicate_Do_DB: mytest1
           Replicate_Ignore_DB: mysql
@@ -130,8 +132,8 @@ mysql> show slave status\G
                    Last_Errno: 0
                    Last_Error: 
                  Skip_Counter: 0
-          Exec_Master_Log_Pos: 154
-              Relay_Log_Space: 154
+          Exec_Master_Log_Pos: 369
+              Relay_Log_Space: 739
               Until_Condition: None
                Until_Log_File: 
                 Until_Log_Pos: 0
@@ -141,14 +143,14 @@ mysql> show slave status\G
               Master_SSL_Cert: 
             Master_SSL_Cipher: 
                Master_SSL_Key: 
-        Seconds_Behind_Master: NULL
+        Seconds_Behind_Master: 0
 Master_SSL_Verify_Server_Cert: No
-                Last_IO_Errno: 1236
-                Last_IO_Error: Got fatal error 1236 from master when reading data from binary log: 'Could not find first log file name in binary log index file'
+                Last_IO_Errno: 0
+                Last_IO_Error: 
                Last_SQL_Errno: 0
                Last_SQL_Error: 
   Replicate_Ignore_Server_Ids: 
-             Master_Server_Id: 2
+             Master_Server_Id: 1
                   Master_UUID: 3009e63c-b012-11e8-bcc8-0800274d6ec9
              Master_Info_File: /var/lib/mysql/master.info
                     SQL_Delay: 0
@@ -156,7 +158,7 @@ Master_SSL_Verify_Server_Cert: No
       Slave_SQL_Running_State: Slave has read all relay log; waiting for more updates
            Master_Retry_Count: 86400
                   Master_Bind: 
-      Last_IO_Error_Timestamp: 190723 14:44:01
+      Last_IO_Error_Timestamp: 
      Last_SQL_Error_Timestamp: 
                Master_SSL_Crl: 
            Master_SSL_Crlpath: 
@@ -167,6 +169,13 @@ Master_SSL_Verify_Server_Cert: No
                  Channel_Name: 
            Master_TLS_Version: 
 ```
+
+如status的以下几个状态是这样则表同步成功
+
+* Slave_IO_State: Waiting for master to send event
+* Slave_IO_Running: Yes
+* Slave_SQL_Running: Yes
+
 
 
 ## 配置过程中的坑
