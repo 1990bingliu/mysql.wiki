@@ -35,12 +35,14 @@ mysqldump 参数含义如下：
 ```
 [mysqld]
 
-log-bin = mysql-bin      #日志文件名
-binlog-do-db = mytest1   #需要同步的数据库1
-binlog-do-db = mytest2   #需要同步的数据库2
-binlog-ignore_db = mysql #不需要同步
-binlog-ignore_db = sys   #不需要同步
-server-id = 2            
+server-id = 2                    # 服务器唯一标识
+log-bin = mysql-bin              # 日志文件名
+log-bin-index = master-bin.index
+binlog-do-db = mytest1           # 需要同步的数据库1
+binlog-do-db = mytest2           # 需要同步的数据库2
+binlog-ignore_db = mysql         # 不需要同步
+binlog-ignore_db = sys           # 不需要同步
+       
 
 ```
 ### step.3 创建从机的同步复制帐户
